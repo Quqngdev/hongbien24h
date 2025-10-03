@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hóng Biến 24h</title>
+  <style>
+    :root{
+      --green:#32cd32; /* xanh lá chuối */
+      --muted:#6b6b6b;
+      --max-width:1200px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:#f5f7f6;color:#111}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:10px}
+    .wrap{max-width:var(--max-width);margin:18px auto;padding:0 16px}
+
+    /* Top bar */
+    header.topbar{display:flex;align-items:center;gap:18px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .brand{font-weight:800;color:var(--green);font-size:20px}
+    .logo small{display:block;color:var(--muted);font-size:12px}
+
+    /* Thanh chữ chạy */
+    .marquee-box{
+      flex:1;
+      overflow:hidden;
+      white-space:nowrap;
+      border-radius:10px;
+      border:1px solid #e6e6e6;
+      background:#fff;
+      padding:8px 12px;
+      position:relative;
+    }
+    .marquee-text{
+      display:inline-block;
+      padding-left:100%;
+      animation:scroll 12s linear infinite;
+      font-weight:600;
+      color:#444;
+    }
+    @keyframes scroll{
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-100%)}
+    }
+
+    /* Content */
+    .content-area{margin-top:20px;display:grid;gap:20px}
+    .news-block{background:#fff;padding:16px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+    .news-block h2{margin:0 0 12px 0;color:var(--green)}
+
+    /* Tabs */
+    .tab-btns{display:flex;gap:10px;margin-bottom:14px}
+    .tab-btn{
+      padding:8px 14px;border:none;border-radius:8px;background:#eee;
+      cursor:pointer;font-weight:600;color:#333;transition:.2s
+    }
+    .tab-btn.active{background:var(--green);color:#fff}
+    .tab-content{display:none;animation:fade .3s ease}
+    .tab-content.active{display:block}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    .video-link-box{
+      height:140px;border-radius:8px;background:#def7e5;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:#0b7b3f
+    }
+
+    /* Footer */
+    footer{
+      margin-top:30px;
+      padding:20px;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.06);
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .social-links a{
+      display:inline-block;
+      margin:0 6px;
+      padding:8px 14px;
+      border-radius:8px;
+      background:var(--green);
+      color:#fff;
+      font-weight:600;
+      transition:.2s;
+    }
+    .social-links a:hover{background:#228b22}
+    .disclaimer{margin-top:12px;font-size:12px;color:#888}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="logo">
+        <div style="width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#228b22,#7fff00);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">24</div>
+        <div>
+          <div class="brand">HÓNG BIẾN 24H</div>
+          <small>Tin tức • Cập nhật liên tục</small>
+        </div>
+      </div>
+
+      <!-- Thay search thành chữ chạy -->
+      <div class="marquee-box">
+        <span class="marquee-text">📢 Nơi tổng hợp những video lạnh nhất lòng người 😭</span>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <!-- Ví dụ tin tức -->
+      <div class="news-block">
+        <h2>Tin tức nổi bật</h2>
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="showTab(this,'video')">📺 Video</button>
+          <button class="tab-btn" onclick="showTab(this,'image')">🖼 Hình ảnh</button>
+          <button class="tab-btn" onclick="showTab(this,'text')">📰 Văn bản</button>
+        </div>
+        <div class="tab-content active" data-tab="video">
+          <a href="https://youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+            <div class="video-link-box">▶ Nhấn để xem video</div>
+          </a>
+        </div>
+        <div class="tab-content" data-tab="image">
+          <img src="https://via.placeholder.com/800x400.png?text=Anh+Tin+Tuc" alt="Tin tức">
+          <p>Mô tả ngắn cho hình ảnh.</p>
+        </div>
+        <div class="tab-content" data-tab="text">
+          <p>Đây là văn bản tin tức.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="social-links">
+        👉 <a href="https://facebook.com/yourprofile" target="_blank">Kết nối Facebook</a>
+      </div>
+      <div class="disclaimer">
+        © 2025 Hóng Biến 24h • Bản quyền thuộc về tác giả.<br>
+        🚫 Không chịu trách nhiệm với nội dung dành cho người dưới 18+.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showTab(btn, tabName){
+      const block = btn.closest('.news-block'); 
+      block.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+      block.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+      btn.classList.add('active');
+      block.querySelector(`.tab-content[data-tab="${tabName}"]`).classList.add('active');
+    }
+  </script>
+</body>
+  </html>
+  
